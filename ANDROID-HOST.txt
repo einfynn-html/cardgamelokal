@@ -1,0 +1,70 @@
+CARDGAMELOKAL – ANDROID-HOST-TUTORIAL
+
+WAS DU BRAUCHST
+- Ein Android-Handy als Host.
+- Termux aus F-Droid: https://f-droid.org/packages/com.termux/
+- Ein gemeinsames WLAN für Host und Mitspieler.
+- Die aktuellen Cardgamelokal-Dateien im GitHub-Hauptverzeichnis.
+
+1. GITHUB-PROJEKT VORBEREITEN
+Lade diese Projektdateien direkt in das Hauptverzeichnis von
+https://github.com/einfynn-html/cardgamelokal hoch und committe sie:
+index.html, server.js, online-client.js, package.json, server-config.js
+sowie README.md und ANDROID-HOST.txt.
+Keine Unterordner anlegen.
+
+2. TERMUX INSTALLIEREN
+Installiere und öffne Termux von F-Droid. Verwende nicht eine alte
+Termux-Version aus einer beliebigen APK-Webseite.
+
+3. ERSTE INSTALLATION UND SERVERSTART
+Füge die folgenden Befehle in Termux ein:
+
+pkg update && pkg upgrade -y
+pkg install git nodejs-lts npm -y
+git clone https://github.com/einfynn-html/cardgamelokal.git
+cd cardgamelokal
+npm install
+npm start
+
+4. HOST-ADRESSE TEILEN
+Nach dem Start zeigt Termux eine oder mehrere Adressen an, zum Beispiel:
+http://192.168.1.25:3000
+Die IP-Adresse ist nur ein Beispiel. Verwende die Adresse, die Termux
+auf deinem Handy tatsächlich ausgibt. Öffne sie auch auf dem Host-Handy.
+Alle Mitspieler öffnen exakt dieselbe Adresse im Browser.
+
+5. MIT ANDROID UND IPHONE SPIELEN
+- Alle Geräte müssen mit demselben WLAN verbunden sein.
+- Auf allen Geräten die Host-Adresse http://HOST-IP:3000 öffnen.
+- Im Spiel Online / Lobby wählen, Namen eingeben und Raum erstellen
+  oder einem offenen Raum beitreten.
+- Nur der Host muss Termux und den Server starten.
+
+SPÄTERE STARTS
+Wenn das Projekt schon heruntergeladen wurde, nicht erneut git clone
+verwenden. Stattdessen:
+
+cd ~/cardgamelokal
+npm start
+
+PROJEKT AKTUALISIEREN
+Nachdem neue Dateien auf GitHub hochgeladen wurden:
+
+cd ~/cardgamelokal
+git pull
+npm install
+npm start
+
+WICHTIGE HINWEISE
+- Für die laufende Runde nicht den GitHub-Pages-Link verwenden.
+  GitHub Pages veröffentlicht nur die Dateien. Die lokale Adresse des
+  Android-Hosts liefert Spielseite und WebSocket-Server zusammen aus.
+- Termux während des Spiels geöffnet lassen und den Server nicht mit
+  Ctrl+C beenden.
+- Stelle für Termux bei Bedarf die Akku-Nutzung auf "uneingeschränkt",
+  damit Android die App nicht im Hintergrund beendet.
+- Gast-WLANs oder Router mit Geräte-/Client-Isolation können die Verbindung
+  verhindern. Alle Geräte müssen sich gegenseitig im WLAN erreichen können.
+- Wenn sich die WLAN-IP des Hosts ändert, müssen Mitspieler die neue Adresse
+  öffnen. Bei einem Server-Neustart werden laufende Räume beendet.
